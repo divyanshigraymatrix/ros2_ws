@@ -1,0 +1,264 @@
+<?xml version="1.0"?>
+<robot name="humanoid_mobile_robot">
+
+    <material name="gray">
+        <color rgba="0.6 0.6 0.6 1"/>
+    </material>
+
+    <material name="blue">
+        <color rgba="0.1 0.3 0.8 1"/>
+    </material>
+
+    <material name="green">
+        <color rgba="0.1 0.8 0.3 1"/>
+    </material>
+
+    <material name="yellow">
+        <color rgba="0.9 0.9 0.2 1"/>
+    </material>
+
+    <material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+    </material>
+
+    <link name="base_footprint"/>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0.028" rpy="0 0 0"/>
+    </joint>
+
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0.10" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.30" length="0.20" />
+            </geometry>
+            <material name="gray"/>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.30" length="0.20"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="25.0"/>
+            <origin xyz="0 0 0"/>
+            <inertia ixx="1.0" iyy="1.0" izz="1.0"
+                    ixy="0" ixz="0" iyz="0"/>
+        </inertial>
+    </link>
+
+    <link name="left_wheel">
+        <visual>
+            <geometry>
+                <cylinder radius="0.062" length="0.04"/>
+            </geometry>
+            <material name="black"/>
+            <origin rpy="1.5707 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="left_wheel"/>
+        <origin xyz="0 0.205 0.034"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="right_wheel">
+        <visual>
+            <geometry>
+                <cylinder radius="0.062" length="0.04"/>
+            </geometry>
+            <material name="black"/>
+            <origin rpy="1.5707 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="right_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="right_wheel"/>
+        <origin xyz="0 -0.205 0.034"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="lower_torso_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.20" length="1.035"/>
+            </geometry>
+            <material name="blue"/>
+            <origin xyz= "0 0 0.517"/>
+        </visual>
+    </link>
+
+    <joint name="base_to_lower_torso" type="fixed">
+        <parent link="base_link"/>
+        <child link="lower_torso_link"/>
+        <origin xyz="0 0 0.20"/>
+    </joint>
+
+    <link name="chest_link">
+        <visual>
+            <origin xyz="0 0 0.175"/>
+            <geometry>
+                <cylinder radius="0.20" length="0.35"/>
+            </geometry>
+            <material name="green"/>
+        </visual>
+    </link>
+
+    <joint name="waist_yaw_joint" type="revolute">
+    <parent link="lower_torso_link"/>
+    <child link="chest_link"/>
+    <origin xyz="0 0 1.035"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="1.0"/>
+    </joint>
+
+    <link name="neck_link">
+        <visual>
+            <origin xyz="0 0 0.0375"/>
+            <geometry>
+                <cylinder radius="0.06" length="0.075"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="neck_pitch_joint" type="revolute">
+        <parent link="chest_link"/>
+        <child link="neck_link"/>
+        <origin xyz="0 0 0.35"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-0.5" upper="0.5" effort="10" velocity="1.0"/>
+    </joint>
+
+    <link name="head_link">
+        <visual>
+            <geometry>
+                <sphere radius="0.12"/>
+            </geometry>
+            <material name="gray"/>
+            <origin xyz= "0 0 0.12"/>
+        </visual>
+    </link>
+    
+    <joint name="head_yaw_joint" type="revolute">
+        <parent link="neck_link"/>
+        <child link="head_link"/>
+        <origin xyz="0 0 0.075"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.57" upper="1.57" effort="20" velocity="1.0"/>
+    </joint>
+
+    <link name="left_upper_arm">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.24"/>
+            </geometry>
+            <material name="yellow"/>
+            <origin xyz= "0 0 -0.12"/>
+        </visual>
+    </link>
+    
+    <joint name="left_shoulder_pitch" type="revolute">
+        <parent link="chest_link"/>
+        <child link="left_upper_arm"/>
+        <origin xyz="0 0.28 0.30"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-2.0" upper="2.0" effort="20" velocity="1.0"/>
+    </joint>
+
+    <link name="left_forearm">
+        <visual>
+            <geometry>
+                <cylinder radius="0.04" length="0.23"/>
+            </geometry>
+            <material name="yellow"/>
+            <origin xyz= "0 0 -0.115"/>
+        </visual>
+    </link>
+    
+    <joint name="left_elbow_joint" type="revolute">
+        <parent link="left_upper_arm"/>
+        <child link="left_forearm"/>
+        <origin xyz="0 0 -0.24"/>
+        <axis xyz="0 -1 0"/>
+        <limit lower="0.0" upper="2.0" effort="1" velocity="1.0"/>
+    </joint>
+
+    <link name="left_hand">
+        <visual>
+            <geometry>
+                <box size="0.1 0.05 0.18"/>
+            </geometry>
+            <material name="yellow"/>
+            <origin xyz= "0 0 -0.09"/>
+        </visual>
+    </link>
+    
+    <joint name="left_wrist_joint" type="revolute">
+        <parent link="left_forearm"/>
+        <child link="left_hand"/>
+        <origin xyz="0 0 -0.23"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.5" upper="1.5" effort="10" velocity="1.0"/>
+    </joint>
+
+    <link name="right_upper_arm">
+        <visual>
+            <origin xyz="0 0 -0.12"/>
+            <geometry>
+                <cylinder radius="0.05" length="0.24"/>
+            </geometry>
+            <material name="yellow"/>
+        </visual>
+    </link>
+
+    <joint name="right_shoulder_pitch" type="revolute">
+        <parent link="chest_link"/>
+        <child link="right_upper_arm"/>
+        <origin xyz="0 -0.28 0.30"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-2.0" upper="2.0" effort="20" velocity="1.0"/>
+    </joint>
+
+    <link name="right_forearm">
+        <visual>
+            <origin xyz="0 0 -0.115"/>
+            <geometry>
+                <cylinder radius="0.04" length="0.23"/>
+            </geometry>
+            <material name="yellow"/>
+        </visual>
+    </link>
+
+    <joint name="right_elbow_joint" type="revolute">
+        <parent link="right_upper_arm"/>
+        <child link="right_forearm"/>
+        <origin xyz="0 0 -0.24"/>
+        <axis xyz="0 -1 0"/>
+        <limit lower="0.0" upper="2.0" effort="10" velocity="1.0"/>
+    </joint>
+
+    <link name="right_hand">
+        <visual>
+            <origin xyz="0 0 -0.09"/>
+            <geometry>
+                <box size="0.1 0.05 0.18"/>
+            </geometry>
+            <material name="yellow"/>
+        </visual>
+    </link>
+
+    <joint name="right_wrist_joint" type="revolute">
+        <parent link="right_forearm"/>
+        <child link="right_hand"/>
+        <origin xyz="0 0 -0.23"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.5" upper="1.5" effort="10" velocity="1.0"/>
+    </joint>
+
+</robot>

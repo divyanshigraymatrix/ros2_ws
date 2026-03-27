@@ -1,0 +1,507 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="humanoid_mobile_robot">
+
+    <xacro:include filename="lidar.xacro"/>
+    <xacro:lidar parent_link="base_link"/>
+
+    <xacro:property name="base_radius" value="0.30"/>
+    <xacro:property name="base_height" value="0.20"/>
+    <xacro:property name="wheel_radius" value="0.0625"/>
+    <xacro:property name="wheel_width" value="0.04"/>
+    <xacro:property name="lower_torso_height" value="1.035"/>
+    <xacro:property name="chest_height" value="0.30"/>
+    <xacro:property name="neck_height" value="0.08"/>
+    <xacro:property name="upper_arm_length" value="0.28"/>
+    <xacro:property name="forearm_length" value="0.25"/>
+
+    <xacro:property name="base_mass" value="18.0"/>
+    <xacro:property name="lower_torso_mass" value="6.0"/>
+    <xacro:property name="chest_mass" value="4.0"/>
+    <xacro:property name="upper_arm_mass" value="1.5"/>
+    <xacro:property name="forearm_mass" value="1.0"/>
+    <xacro:property name="head_mass" value="2.0"/>
+    <xacro:property name="wheel_mass" value="0.05"/>
+
+
+    <link name="base_footprint"/>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin xyz= "0 0 0.13"/>
+    </joint>
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <cylinder radius="${base_radius}" length="${base_height}"/>
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="${base_radius}" length="${base_height}"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="${base_mass}"/>
+            <origin xyz="0 0 0"/>
+            <inertia ixx="0.465" iyy="0.465" izz="0.81" ixy="0" ixz="0" iyz="0"/>
+        </inertial>
+    </link>
+
+    <xacro:macro name="drive_wheel" params="name y_offset">
+        <link name="${name}">
+            <visual>
+                <geometry>
+                    <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+                </geometry>
+                <origin rpy="1.5708 0 0"/>
+            </visual>
+            <collision>
+            <geometry>
+                    <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+                </geometry>
+                <origin rpy="1.5708 0 0"/>
+                <surface>
+                  <friction>
+                    <ode>
+                      <mu>1.0</mu>
+                      <mu2>1.0</mu2>
+                    </ode>
+                  </friction>
+                </surface>
+            </collision>
+            <inertial>
+                <mass value="${wheel_mass}"/>
+                <origin xyz="0 0 0"/>
+                <inertia ixx="0.002" iyy="0.001" izz="0.002" ixy="0" ixz="0" iyz="0"/>
+            </inertial>
+        </link>
+
+        <joint name="${name}_joint" type="continuous">
+            <parent link="base_link"/>
+            <child link="${name}"/>
+            <origin xyz="0 ${y_offset} -0.0675"/>
+            <axis xyz="0 1 0"/>
+        </joint>
+        </xacro:macro>
+
+        <xacro:drive_wheel name="left_wheel" y_offset="0.22"/>
+        <xacro:drive_wheel name="right_wheel" y_offset="-0.22"/>
+
+        <transmission name="left_wheel_trans">
+          <type>transmission_interface/SimpleTransmission</type>
+          <joint name="left_wheel_joint">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+          </joint>
+          <actuator name="left_wheel_motor">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+          </actuator>
+        </transmission>
+
+        <transmission name="right_wheel_trans">
+          <type>transmission_interface/SimpleTransmission</type>
+          <joint name="right_wheel_joint">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+          </joint>
+          <actuator name="right_wheel_motor">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+          </actuator>
+        </transmission>
+
+
+    <link name="lower_torso_link">
+      <visual>
+        <geometry>
+          <cylinder radius="0.22" length="${lower_torso_height}"/>
+        </geometry>
+        <!-- <origin xyz="0 0 ${lower_torso_height * 0.5}"/> -->
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="0.22" length="${lower_torso_height}"/>
+        </geometry>
+        <!-- <origin xyz="0 0 ${lower_torso_height * 0.5}"/> -->
+      </collision>
+      <inertial>
+        <mass value="${lower_torso_mass}"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.608" iyy="0.608" izz="0.145" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+    </link>
+
+  <joint name="base_to_lower_torso" type="fixed">
+    <parent link="base_link"/>
+    <child link="lower_torso_link"/>
+    <origin xyz="0 0 ${base_height * 0.5 + lower_torso_height * 0.5}"/>
+  </joint>
+
+  <!-- ================= WAIST YAW ================= -->
+
+  <link name="chest_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.20" length="${chest_height}"/>
+      </geometry>
+      <!-- <origin xyz="0 0 ${chest_height * 0.5}"/> -->
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.20" length="${chest_height}"/>
+      </geometry>
+      <!-- <origin xyz="0 0 ${chest_height * 0.5}"/> -->
+    </collision>
+    <inertial>
+      <mass value="${chest_mass}"/>
+      <origin xyz="0 0 0"/>
+      <inertia ixx="0.07" iyy="0.07" izz="0.08" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="waist_yaw_joint" type="revolute">
+    <parent link="lower_torso_link"/>
+    <child link="chest_link"/>
+    <origin xyz="0 0 ${lower_torso_height * 0.5 + chest_height * 0.5}"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="1.0"/>
+  </joint>
+
+  <!-- ================= NECK (2 DOF) ================= -->
+  <!-- NECK YAW -->
+<link name="neck_yaw_link">
+  <inertial>
+    <mass value="0.5"/>
+    <origin xyz="0 0 0"/>
+    <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
+  </inertial>
+</link>
+
+<joint name="neck_yaw_joint" type="revolute">
+  <parent link="chest_link"/>
+  <child link="neck_yaw_link"/>
+  <origin xyz="0 0 ${chest_height * 0.5}"/>
+  <axis xyz="0 0 1"/>
+  <limit lower="-1.2" upper="1.2" effort="10" velocity="1.0"/>
+</joint>
+
+<!-- NECK PITCH -->
+<link name="neck_pitch_link">
+  <visual>
+    <geometry>
+      <cylinder radius="0.05" length="${neck_height}"/>
+    </geometry>
+    <origin xyz="0 0 ${neck_height/2}"/>
+  </visual>
+  <collision>
+    <geometry>
+      <cylinder radius="0.05" length="${neck_height}"/>
+    </geometry>
+    <origin xyz="0 0 ${neck_height/2}"/>
+  </collision>
+  <inertial>
+    <mass value="0.5"/>
+    <origin xyz="0 0 ${neck_height * 0.5}"/>
+    <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
+  </inertial>
+</link>
+
+<joint name="neck_pitch_joint" type="revolute">
+  <parent link="neck_yaw_link"/>
+  <child link="neck_pitch_link"/>
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+  <axis xyz="0 1 0"/>
+  <limit lower="-0.6" upper="0.6" effort="10" velocity="1.0"/>
+</joint>
+
+<!-- HEAD -->
+<link name="head_link">
+  <visual>
+    <geometry>
+      <sphere radius="0.12"/>
+    </geometry>
+  </visual>
+  <collision>
+    <geometry>
+      <sphere radius="0.12"/>
+    </geometry>
+  </collision>
+  <inertial>
+    <mass value="${head_mass}"/>
+    <origin xyz="0 0 0"/>
+    <inertia ixx="0.0115" iyy="0.0115" izz="0.0115" ixy="0" ixz="0" iyz="0"/>
+  </inertial>
+</link>
+
+<joint name="head_fixed" type="fixed">
+  <parent link="neck_pitch_link"/>
+  <child link="head_link"/>
+  <origin xyz="0 0 ${neck_height}"/>
+</joint>
+  <!-- <link name="neck_yaw_link"/>
+
+  <joint name="neck_yaw_joint" type="revolute">
+    <parent link="chest_link"/>
+    <child link="neck_yaw_link"/>
+    <origin xyz="0 0 ${chest_height * 0.5 + neck_height * 0.5 }"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.2" upper="1.2" effort="10" velocity="1.0"/>
+  </joint>
+
+  <link name="neck_pitch_link"/>
+
+  <joint name="neck_pitch_joint" type="revolute">
+    <parent link="neck_yaw_link"/>
+    <child link="neck_pitch_link"/>
+    <origin xyz="0 0 ${neck_height * 0.5}"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.6" upper="0.6" effort="10" velocity="1.0"/>
+  </joint>
+
+  <link name="head_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.12"/>
+      </geometry>
+      <origin xyz="0 0 0.12"/>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.12"/>
+      </geometry>
+      <origin xyz="0 0 0.12"/>
+    </collision>
+    <inertial>
+      <mass value="${head_mass}"/>
+      <origin xyz="0 0 0.12"/>
+      <inertia ixx="0.0115" iyy="0.0115" izz="0.0115" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="head_fixed" type="fixed">
+    <parent link="neck_pitch_link"/>
+    <child link="head_link"/>
+    <origin xyz="0 0 ${neck_height * 0.5}"/>
+  </joint> -->
+
+  <!-- ================= SHOULDER (3 DOF) ================= -->
+
+  <xacro:macro name="arm" params="side y_offset roll_sign">
+
+    <link name="${side}_shoulder_yaw_link">
+      <inertial>
+        <mass value="0.001"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixz="0" iyz="0" ixy="0"/>
+      </inertial>
+    </link>
+
+    <joint name="${side}_shoulder_yaw" type="revolute">
+      <parent link="chest_link"/>
+      <child link="${side}_shoulder_yaw_link"/>
+      <origin xyz="0 ${y_offset } ${chest_height * 0.5}"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1.5" upper="1.5" effort="30" velocity="1.0"/>
+    </joint>
+
+    <link name="${side}_shoulder_roll_link">
+      <inertial>
+        <mass value="0.01"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixz="0" iyz="0" ixy="0"/>
+      </inertial>
+    </link>
+
+    <joint name="${side}_shoulder_roll" type="revolute">
+      <parent link="${side}_shoulder_yaw_link"/>
+      <child link="${side}_shoulder_roll_link"/>
+      <axis xyz="${roll_sign} 0 0"/>
+      <limit lower="-1.57" upper="0" effort="30" velocity="1.0"/>
+    </joint>
+
+    <link name="${side}_upper_arm">
+      <visual>
+        <geometry>
+          <cylinder radius="0.05" length="${upper_arm_length}"/>
+        </geometry>
+        <origin xyz="0 0 -${upper_arm_length * 0.5}" />
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="0.05" length="${upper_arm_length}"/>
+        </geometry>
+        <origin xyz="0 0 -${upper_arm_length * 0.5}"/>
+      </collision>
+      <inertial>
+        <mass value="${upper_arm_mass}"/>
+        <origin xyz="0 0 -${upper_arm_length * 0.5}"/>
+        <inertia ixx="0.0107" iyy="0.0107" izz="0.0019" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+    </link>
+
+    <joint name="${side}_shoulder_pitch" type="revolute">
+      <parent link="${side}_shoulder_roll_link"/>
+      <child link="${side}_upper_arm"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-2.0" upper="1.0" effort="30" velocity="1.0"/>
+    </joint>
+
+    <link name="${side}_forearm">
+      <visual>
+        <geometry>
+          <cylinder radius="0.04" length="${forearm_length}"/>
+        </geometry>
+        <origin xyz="0 0 -${forearm_length * 0.5}"/>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="0.04" length="${forearm_length}"/>
+        </geometry>
+        <origin xyz="0 0 -${upper_arm_length * 0.5}"/>
+      </collision>
+      <inertial>
+        <mass value="${upper_arm_mass}"/>
+        <origin xyz="0 0 -${upper_arm_length * 0.5}"/>
+        <inertia ixx="0.0056" iyy="0.0056" izz="0.0008" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+    </link>
+
+    <joint name="${side}_elbow" type="revolute">
+      <parent link="${side}_upper_arm"/>
+      <child link="${side}_forearm"/>
+      <origin xyz="0 0 -${upper_arm_length}"/>
+      <axis xyz="0 -1 0"/>
+      <limit lower="0.0" upper="2.0" effort="20" velocity="1.0"/>
+    </joint>
+
+  </xacro:macro>
+
+  <xacro:arm side="left"  y_offset="0.28" roll_sign="-1"/>
+  <xacro:arm side="right" y_offset="-0.28" roll_sign="1"/>
+
+  <link name="rear_caster_left">
+    <visual>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <!-- <origin xyz="0 0 0"/> -->
+      <inertia ixx="7e-05" iyy="7e-05" izz="7e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="rear_caster_left_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_caster_left"/>
+    <origin xyz="-0.20 0.18 -0.10" rpy="0 0 0"/>
+  </joint>
+
+  <link name="rear_caster_right">
+    <visual>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <!-- <origin xyz="0 0 0"/> -->
+      <inertia ixx="7e-05" iyy="7e-05" izz="7e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="rear_caster_right_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_caster_right"/>
+    <origin xyz="-0.20 -0.18 -0.10" rpy="0 0 0"/>
+  </joint>
+
+  <link name="front_caster_left">
+    <visual>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia ixx="7e-05" iyy="7e-05" izz="7e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="front_caster_left_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster_left"/>
+    <origin xyz="0.20 0.18 -0.10" rpy="0 0 0"/>
+  </joint>
+
+  <link name="front_caster_right">
+    <visual>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia ixx="7e-05" iyy="7e-05" izz="7e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="front_caster_right_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster_right"/>
+    <origin xyz="0.20 -0.18 -0.10" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="ultrasonic_front_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="ultrasonic_front"/>
+    <origin xyz= "0.2 0 0.1" rpy="0 0 0"/>
+  </joint>
+
+  <link name="ultrasonic_front"/>
+
+  <joint name= "ultrasonic_left_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="ultrasonic_left"/>
+    <origin xyz= "0.2 -0.1 0.1" rpy="0 0 0"/>
+  </joint>
+
+  <link name="ultrasonic_left"/>
+
+  <joint name="ultrasonic_right_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="ultrasonic_right"/>
+    <origin xyz="0.2 0.1 0.1" rpy="0 0 0"/>
+  </joint>
+
+  <link name="ultrasonic_right"/>
+
+  <joint name="ultrasonic_back_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="ultrasonic_back"/>
+    <origin xyz= "0.2 0 0.3" rpy="0 0 0"/>
+  </joint>
+
+  <link name="ultrasonic_back"/>
+
+</robot> 

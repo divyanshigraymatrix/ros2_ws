@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-1-g15f4949  Build Version: 1.6.7594.29634
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="overall_01b_sldasm">
+  <link
+    name="Pelivs">
+    <inertial>
+      <origin
+        xyz="-0.0383232085255035 0.0156994454384802 0.0444907190869821"
+        rpy="0 0 0" />
+      <mass
+        value="0.486744617710018" />
+      <inertia
+        ixx="0.00301983045444067"
+        ixy="9.88942142864072E-10"
+        ixz="9.46361544982835E-11"
+        iyy="0.000499963119365086"
+        iyz="2.53571007485741E-09"
+        izz="0.0025523166762879" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Pelivs.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Pelivs.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Hip_Yaw_Pitch">
+    <inertial>
+      <origin
+        xyz="-0.0123186639643829 -0.0152482279416011 3.25260651745651E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.0294977001970398" />
+      <inertia
+        ixx="1.16155393851838E-05"
+        ixy="2.95244751303854E-06"
+        ixz="1.78630509677741E-21"
+        iyy="1.16155393851838E-05"
+        iyz="-1.21042731877777E-21"
+        izz="1.30438031037177E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Hip_Yaw_Pitch.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Hip_Yaw_Pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Hip_Yaw"
+    type="continuous">
+    <origin
+      xyz="0 0.00097618 -0.0723"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="Pelivs" />
+    <child
+      link="Hip_Yaw_Pitch" />
+    <axis
+      xyz="1 0 0" />
+  </joint>
+  <link
+    name="Femur_Hip">
+    <inertial>
+      <origin
+        xyz="0.00327427948144408 -0.0376483010788273 0.0029296610596128"
+        rpy="0 0 0" />
+      <mass
+        value="0.0644320112152268" />
+      <inertia
+        ixx="7.54196424696784E-05"
+        ixy="-7.94099746869567E-06"
+        ixz="1.81628395169165E-12"
+        iyy="8.73716559261642E-06"
+        iyz="1.11142959936989E-12"
+        izz="7.91235338555812E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Femur_Hip.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Femur_Hip.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Hip_Pitch"
+    type="continuous">
+    <origin
+      xyz="0 0 0"
+      rpy="-1.5708 0 -1.5708" />
+    <parent
+      link="Hip_Yaw_Pitch" />
+    <child
+      link="Femur_Hip" />
+    <axis
+      xyz="1 0 0" />
+  </joint>
+  <link
+    name="Femur_Knee">
+    <inertial>
+      <origin
+        xyz="-0.00368226923684792 -0.131696820527185 7.18966895632382E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.0870274780837501" />
+      <inertia
+        ixx="0.000441800005346957"
+        ixy="-2.67095349809487E-05"
+        ixz="-1.14418403089353E-10"
+        iyy="1.03151462835052E-05"
+        iyz="-9.09145069800858E-11"
+        izz="0.000445504492172577" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Femur_Knee.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Femur_Knee.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Hip_Rotation"
+    type="continuous">
+    <origin
+      xyz="0 -0.1 0.0029296"
+      rpy="0 0 0" />
+    <parent
+      link="Femur_Hip" />
+    <child
+      link="Femur_Knee" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="Tibia">
+    <inertial>
+      <origin
+        xyz="-0.00276796143245971 0.126842717527121 -1.0444975309578E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.115777485152527" />
+      <inertia
+        ixx="0.0011229832253266"
+        ixy="-4.06668223501751E-05"
+        ixz="3.81765703388051E-11"
+        iyy="1.25256155398633E-05"
+        iyz="6.22060096964735E-10"
+        izz="0.00112743564429466" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Tibia.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Tibia.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Knee"
+    type="continuous">
+    <origin
+      xyz="0 -0.215 0"
+      rpy="-3.136 0 0" />
+    <parent
+      link="Femur_Knee" />
+    <child
+      link="Tibia" />
+    <axis
+      xyz="1 0 0" />
+  </joint>
+  <link
+    name="Ankle">
+    <inertial>
+      <origin
+        xyz="0.00632111122670494 0.0234094152414059 -3.65183410039327E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.0482921492898778" />
+      <inertia
+        ixx="1.85266795018773E-05"
+        ixy="-4.04005824410735E-06"
+        ixz="9.86742421828712E-13"
+        iyy="9.63311113159714E-06"
+        iyz="-6.44926911726291E-13"
+        izz="2.33546146047646E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Ankle.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Ankle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Ankle_Pitch"
+    type="continuous">
+    <origin
+      xyz="0 0.285 0"
+      rpy="-1.5708 1.5652 -1.5708" />
+    <parent
+      link="Tibia" />
+    <child
+      link="Ankle" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="Foot">
+    <inertial>
+      <origin
+        xyz="0.000924105659239588 0.0372249973538637 0.0211006123186911"
+        rpy="0 0 0" />
+      <mass
+        value="0.17195459491245" />
+      <inertia
+        ixx="0.0005822639823753"
+        ixy="-2.98808064736011E-05"
+        ixz="-3.81214687943869E-07"
+        iyy="6.06265099071052E-05"
+        iyz="-1.71733440289571E-05"
+        izz="0.00062223244388311" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Foot.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://overall_01b_sldasm/meshes/Foot.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Ankle_Tilt"
+    type="continuous">
+    <origin
+      xyz="0.0216506350946109 0.0374999999999999 0"
+      rpy="1.5707963267949 -1.5707963267949 0" />
+    <parent
+      link="Ankle" />
+    <child
+      link="Foot" />
+    <axis
+      xyz="0 0.866025403784438 -0.500000000000001" />
+  </joint>
+</robot>
